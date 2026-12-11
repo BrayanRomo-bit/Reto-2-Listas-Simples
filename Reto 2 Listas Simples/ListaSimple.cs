@@ -100,5 +100,67 @@ namespace Reto_2_Listas_Simples
             sb.Append("NULL");
             return sb.ToString();
         }
+
+        public Nodo? Buscar(int id)
+        {
+            Nodo? actual = Inicio;
+            while (actual != null)
+            {
+                if (actual.Id == id)
+                {
+                    return actual;
+                }
+                actual = actual.Siguiente;
+            }
+            return null;
+        }
+
+        public bool Modificar(int id, string nuevoNombre, string nuevaPista, int nuevoNivelPeligro)
+        {
+            Nodo? encontrado = Buscar(id);
+            if (encontrado == null)
+            {
+                return false;
+            }
+
+            encontrado.Nombre = nuevoNombre;
+            encontrado.Pista = nuevaPista;
+            encontrado.NivelPeligro = nuevoNivelPeligro;
+            return true;
+        }
+
+        public bool Eliminar(int id)
+        {
+            if (Inicio == null)
+            {
+                return false;
+            }
+
+            if (Inicio.Id == id)
+            {
+                Inicio = Inicio.Siguiente;
+                return true;
+            }
+
+            Nodo anterior = Inicio;
+            Nodo? actual = Inicio.Siguiente;
+            while (actual != null)
+            {
+                if (actual.Id == id)
+                {
+                    anterior.Siguiente = actual.Siguiente;
+                    return true;
+                }
+                anterior = actual;
+                actual = actual.Siguiente;
+            }
+
+            return false;
+        }
+
+        public void Vaciar()
+        {
+            Inicio = null;
+        }
     }
 }
